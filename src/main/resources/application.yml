@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: tenez
+  profiles:
+    active: dev
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Shanghai
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+tenez:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-secure-secret-key-at-least-256-bits-long}
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
+  cors:
+    allowed-origins:
+      - http://localhost:*
+      - http://127.0.0.1:*
+
+logging:
+  level:
+    root: INFO
+    com.tenez: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
